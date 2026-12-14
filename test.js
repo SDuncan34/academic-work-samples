@@ -1,0 +1,10 @@
+const a=require("node:assert/strict"),m=require("./model");
+a.equal(m.people.length,120);
+a.equal(m.people.filter(v=>v.department==="Operations").length,24);
+a.equal(m.summarize([{tenure:12,reviewed:true,high:true},{tenure:24,reviewed:false,high:true}]).highRate,1);
+a.equal(m.summarize([]).completion,null);
+a.equal(m.summarize([{tenure:12,reviewed:false,high:true}]).highRate,null);
+a.equal(m.lifeCost(120,2,95,55,15),380);
+a.equal(m.lifeCost(210,0,0,60,10),280);
+a.equal(m.lifeCost(1,1.5,3,4,5),null);
+console.log("8 assertions passed");
